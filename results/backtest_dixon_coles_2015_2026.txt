@@ -1,0 +1,69 @@
+Calcul des prédictions hors échantillon (37508 matchs, 9 championnats)… 1 à 3 minutes, ne ferme pas la fenêtre.
+
+=== Qualité des probabilités (plus bas = mieux) ===
+              source  matchs  log_loss  brier
+  Modèle Dixon-Coles   34707    1.0038 0.5981
+Marché (pré-clôture)   34706    0.9776 0.5820
+    Marché (clôture)   34700    0.9747 0.5802
+   Naïf (fréquences)   34707    1.0728 0.6490
+
+=== Backtest — 34708 matchs, paramètres settings.yaml ===
+  n_bets                   4872
+  period                   2016-02-23 → 2026-11-24
+  staked                   5992
+  profit                   -999.9
+  roi                      -16.69%
+  roi_ci95                 [-25.5% ; -7.2%]
+  flat_roi                 -14.97%
+  flat_roi_pvalue          2.133e-12
+  hit_rate                 27.71%
+  avg_odds                 3.455
+  expected_hit_rate        35.73%
+  avg_edge_claimed         11.04%
+  final_bankroll           0.08644
+  bankroll_return          -99.99%
+  max_drawdown             -99.99%
+  longest_losing_streak    23
+  clv_mean                 -9.49%
+  share_beating_close      13.26%
+  n_with_close             4870
+
+Par championnat :
+        paris       misé    profit     roi  cote_moy  réussite  clv_moy
+league                                                                 
+D1        306   267.3666   54.3031  0.2031    3.3396    0.3039  -0.0922
+E0        713   993.1188 -366.1884 -0.3687    3.7044    0.2651  -0.0980
+E1       1020  1314.7150  -64.4755 -0.0490    3.3705    0.2873  -0.0977
+F1        541   828.1644   61.3495  0.0741    3.3940    0.3050  -0.0813
+F2        563   546.9794 -139.3009 -0.2547    3.2922    0.2806  -0.0928
+I1        437   462.9917  -60.6462 -0.1310    3.6081    0.2471  -0.0864
+N1        325   293.6300  -71.1525 -0.2423    3.4685    0.2923  -0.0993
+P1        388   490.3312 -198.0836 -0.4040    3.2655    0.2655  -0.0999
+SP1       579   794.5826 -215.7188 -0.2715    3.5775    0.2522  -0.1027
+
+Par saison :
+        paris       misé    profit     roi  cote_moy  réussite  clv_moy
+season                                                                 
+1516      147  1783.2950 -284.9799 -0.1598    3.4521    0.2653  -0.0789
+1617      514  2732.8591 -474.6400 -0.1737    3.5282    0.2607  -0.0871
+1718      425   710.1485 -142.8299 -0.2011    3.3690    0.2918  -0.0930
+1819      456   342.5199  -52.7217 -0.1539    3.3758    0.2873  -0.0932
+1920      559   219.8166  -13.1451 -0.0598    3.5266    0.3041  -0.0969
+2021      424   128.5544  -19.3088 -0.1502    3.5141    0.2547  -0.1011
+2122      441    39.9399   -6.6318 -0.1660    3.5508    0.2721  -0.1014
+2223      443    22.9426   -2.9761 -0.1297    3.3197    0.3093  -0.0964
+2324      413     7.3632   -1.9844 -0.2695    3.5581    0.2324  -0.0961
+2425      486     3.1971   -0.4658 -0.1457    3.3596    0.2840  -0.0953
+2526      440     1.1003   -0.1865 -0.1695    3.4119    0.2795  -0.0924
+2627      124     0.1430   -0.0434 -0.3038    3.5450    0.2419  -0.1030
+
+Par type de pari :
+      paris       misé    profit     roi  cote_moy  réussite  clv_moy
+pick                                                                 
+A      2561  2794.2137 -721.4401 -0.2582    3.6197    0.2530  -0.1021
+D       353   655.3405 -206.4331 -0.3150    4.4550    0.1643  -0.1121
+H      1958  2542.3254  -72.0404 -0.0283    3.0595    0.3289  -0.0823
+
+Détail des paris : C:\Users\kesia\OneDrive\Documents\projet_miami\paris-sportifs\reports\backtest_20261129_2131.csv
+
+Lecture : regarde d'abord le CLV et l'intervalle de confiance du ROI. Un ROI positif dont l'intervalle contient 0 peut être de la chance.

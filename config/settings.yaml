@@ -1,0 +1,33 @@
+# Paramètres du moteur de value betting (football). Aucune somme réelle n'est jamais misée par le programme.
+
+leagues: [F1, E0, D1, SP1, I1, F2, E1, N1, P1]   # codes football-data.co.uk (voir README)
+history_from: 2015          # première saison téléchargée (2015 = 2015/16)
+
+model:
+  window_days: 1100         # fenêtre d'apprentissage (~3 saisons)
+  xi: 0.0019                # poids des matchs récents (demi-vie ≈ 1 an)
+  ridge: 0.02
+  refit_days: 7
+
+betting:
+  odds_source: avg          # cotes utilisées pour simuler la prise de pari : avg | max | ps | b365
+  fr_margin: 0.08           # simule des cotes de bookmaker français (marge ~8 %) ; null = cotes brutes
+  market_source: ps         # prix de référence du marché (Pinnacle, réputé le plus efficient)
+  model_weight: 0.5         # 1 = modèle seul ; 0.5 = moitié modèle, moitié marché
+  min_edge: 0.05            # avantage minimum estimé : +5 %
+  min_odds: 1.5
+  max_odds: 6.0
+  min_known_matches: 10
+  staking: kelly            # kelly | flat
+  kelly_mult: 0.25          # quart de Kelly
+  max_stake_pct: 0.02       # plafond : 2 % de la bankroll par pari
+  flat_stake_pct: 0.01
+
+paper:
+  bankroll: 1000            # bankroll FICTIVE de départ (€)
+
+# Garde-fous si un jour tu passes au réel (le programme les affiche, à toi de les respecter)
+limits:
+  max_bankroll_eur: 200     # somme maximum que tu acceptes de perdre entièrement
+  stop_loss_pct: 0.30       # arrêt si −30 % depuis le départ
+  min_paper_bets_before_real: 300

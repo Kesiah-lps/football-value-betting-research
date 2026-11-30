@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vbet"
+version = "0.1.0"
+description = "Moteur de value betting football — recherche et paper betting (aucune mise réelle)"
+requires-python = ">=3.10"
+dependencies = ["pandas>=2.0", "numpy>=1.24", "scipy>=1.10", "requests>=2.31", "PyYAML>=6.0",
+                "plotly>=5.18", "streamlit>=1.46"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
